@@ -1,0 +1,38 @@
+{
+  "type": "view",
+  "layout": "border",
+  "spacing": 8,
+  "components": [
+    {
+      "type": "label",
+      "text": "{param:label}",
+      "font": {
+        "size": 12,
+        "weight": "regular"
+      },
+      "colour": "secondaryLabelColor",
+      "linebreak": "truncatetail",
+      "constraints": {
+        "region": "left",
+        "size": {
+          "width": 60
+        }
+      }
+    },
+    {
+      "type": "label",
+      "text": "—",
+      "font": {
+        "size": 12,
+        "weight": "regular",
+        "monospaced": "digits"
+      },
+      "colour": "labelColor",
+      "linebreak": "truncatetail",
+      "constraints": {
+        "region": "centre"
+      },
+      "id": "{param:prefix}Value"
+    }
+  ]
+}

@@ -1,0 +1,1228 @@
+{
+  "type": "view",
+  "layout": "border",
+  "components": [
+    {
+      "type": "view",
+      "layout": "grid",
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "padding": 8,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "constraints": {
+                "region": "top"
+              },
+              "components": [
+                {
+                  "type": "label",
+                  "text": "CPU",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "colour": "sectionText",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "view",
+                  "background": "separatorColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 1
+                    }
+                  }
+                },
+                {
+                  "type": "label",
+                  "text": "Waiting for sample",
+                  "font": {
+                    "size": 11,
+                    "weight": "regular",
+                    "monospaced": "digits"
+                  },
+                  "colour": "secondaryLabelColor",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right"
+                  },
+                  "id": "cpuSample"
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "rows": 4,
+              "cols": 1,
+              "spacing": 4,
+              "constraints": {
+                "region": "centre"
+              },
+              "components": [
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "cpuTotal",
+                    "label": "Total",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "cpuPerf",
+                    "label": "P-Core",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "cpuEff",
+                    "label": "E-Core",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "cpuLoad",
+                    "label": "Load"
+                  }
+                }
+              ]
+            }
+          ],
+          "cornerradius": 10,
+          "background": "surface",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "padding": 8,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "constraints": {
+                "region": "top"
+              },
+              "components": [
+                {
+                  "type": "label",
+                  "text": "MEMORY",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "colour": "sectionText",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "view",
+                  "background": "separatorColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "rows": 4,
+              "cols": 1,
+              "spacing": 4,
+              "constraints": {
+                "region": "centre"
+              },
+              "components": [
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "memoryUsed",
+                    "label": "Used",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "memoryFree",
+                    "label": "Avail",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "memorySwap",
+                    "label": "Swap",
+                    "colour": "systemIndigoColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "memoryTotal",
+                    "label": "Total"
+                  }
+                }
+              ]
+            }
+          ],
+          "cornerradius": 10,
+          "background": "surface",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "padding": 8,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "constraints": {
+                "region": "top"
+              },
+              "components": [
+                {
+                  "type": "label",
+                  "text": "STORAGE",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "colour": "sectionText",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "view",
+                  "background": "separatorColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "rows": 4,
+              "cols": 1,
+              "spacing": 4,
+              "constraints": {
+                "region": "centre"
+              },
+              "components": [
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "storageInternal",
+                    "label": "Internal",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-meter-row.json",
+                  "params": {
+                    "prefix": "storageExternal",
+                    "label": "External",
+                    "colour": "systemBlueColor"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "storageIO",
+                    "label": "I/O"
+                  }
+                }
+              ]
+            }
+          ],
+          "cornerradius": 10,
+          "background": "surface",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "padding": 8,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "constraints": {
+                "region": "top"
+              },
+              "components": [
+                {
+                  "type": "label",
+                  "text": "POWER",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "colour": "sectionText",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "view",
+                  "background": "separatorColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "rows": 4,
+              "cols": 1,
+              "spacing": 4,
+              "constraints": {
+                "region": "centre"
+              },
+              "components": [
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "powerDraw",
+                    "label": "Draw"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "powerSource",
+                    "label": "Source"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "powerBattery",
+                    "label": "Battery"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "powerState",
+                    "label": "State"
+                  }
+                }
+              ]
+            }
+          ],
+          "cornerradius": 10,
+          "background": "surface",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "padding": 8,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "constraints": {
+                "region": "top"
+              },
+              "components": [
+                {
+                  "type": "label",
+                  "text": "SYSTEM",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "colour": "sectionText",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "view",
+                  "background": "separatorColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "rows": 4,
+              "cols": 1,
+              "spacing": 4,
+              "constraints": {
+                "region": "centre"
+              },
+              "components": [
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "health",
+                    "label": "Health"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "gpu",
+                    "label": "GPU"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "pressure",
+                    "label": "Memory"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "uptime",
+                    "label": "Uptime"
+                  }
+                }
+              ]
+            }
+          ],
+          "cornerradius": 10,
+          "background": "surface",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "padding": 8,
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "constraints": {
+                "region": "top"
+              },
+              "components": [
+                {
+                  "type": "label",
+                  "text": "NETWORK",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "colour": "sectionText",
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left"
+                  }
+                },
+                {
+                  "type": "view",
+                  "background": "separatorColor",
+                  "constraints": {
+                    "region": "centre",
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "rows": 4,
+              "cols": 1,
+              "spacing": 4,
+              "constraints": {
+                "region": "centre"
+              },
+              "components": [
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "networkDown",
+                    "label": "Down"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "networkUp",
+                    "label": "Up"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "networkInterface",
+                    "label": "Interface"
+                  }
+                },
+                {
+                  "type": "template",
+                  "src": "components/status-text-row.json",
+                  "params": {
+                    "prefix": "networkTunnel",
+                    "label": "Tunnel"
+                  }
+                }
+              ]
+            }
+          ],
+          "cornerradius": 10,
+          "background": "surface",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          }
+        }
+      ],
+      "cols": 2,
+      "rows": 3,
+      "spacing": 10,
+      "constraints": {
+        "region": "centre"
+      }
+    },
+    {
+      "type": "view",
+      "layout": "grid",
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "procName0",
+              "text": "TOP PROCESSES",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 11,
+                "weight": "semibold"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "left"
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "label",
+                  "id": "pid0",
+                  "text": "PID",
+                  "colour": "secondaryLabelColor",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "ram0",
+                  "text": "MEMORY",
+                  "colour": "secondaryLabelColor",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "width": 112,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "pct0",
+                  "text": "CPU",
+                  "colour": "secondaryLabelColor",
+                  "font": {
+                    "size": 11,
+                    "weight": "semibold"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 300
+                }
+              },
+              "spacing": 12
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "procName1",
+              "text": "",
+              "colour": "labelColor",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "left"
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "label",
+                  "id": "pid1",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "ram1",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "width": 112,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "pct1",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 300
+                }
+              },
+              "spacing": 12
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "procName2",
+              "text": "",
+              "colour": "labelColor",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "left"
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "label",
+                  "id": "pid2",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "ram2",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "width": 112,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "pct2",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 300
+                }
+              },
+              "spacing": 12
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "procName3",
+              "text": "",
+              "colour": "labelColor",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "left"
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "label",
+                  "id": "pid3",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "ram3",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "width": 112,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "pct3",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 300
+                }
+              },
+              "spacing": 12
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "procName4",
+              "text": "",
+              "colour": "labelColor",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "left"
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "label",
+                  "id": "pid4",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "ram4",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "width": 112,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "pct4",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 300
+                }
+              },
+              "spacing": 12
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "procName5",
+              "text": "",
+              "colour": "labelColor",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "left"
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "label",
+                  "id": "pid5",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "ram5",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "width": 112,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                },
+                {
+                  "type": "label",
+                  "id": "pct5",
+                  "text": "",
+                  "colour": "labelColor",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "linebreak": "truncatetail",
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 82,
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  },
+                  "textalign": "right"
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 300
+                }
+              },
+              "spacing": 12
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "region": "bottom",
+        "size": {
+          "height": 146
+        }
+      },
+      "padding": 8,
+      "spacing": 1,
+      "cornerradius": 10,
+      "background": "surface",
+      "border": {
+        "width": 1,
+        "colour": "separatorColor"
+      },
+      "rows": 6,
+      "cols": 1
+    }
+  ],
+  "spacing": 10,
+  "id": "statusPanel",
+  "hidden": true
+}

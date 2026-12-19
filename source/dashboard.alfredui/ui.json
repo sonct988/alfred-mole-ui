@@ -1,0 +1,956 @@
+{
+  "bundleid": "com.sonct.alfred.mole-ui.dashboard",
+  "variablesconfig": {
+    "theme": {
+      "default": "inherit",
+      "persist": true
+    },
+    "menuOpen": {
+      "default": "none"
+    },
+    "appSession": {
+      "default": ""
+    },
+    "watch": {
+      "default": "scanning"
+    },
+    "promptID": {
+      "default": ""
+    },
+    "entry": {
+      "src": "args[0]",
+      "default": "status"
+    },
+    "tab": {
+      "default": ""
+    },
+    "mapSession": {
+      "default": ""
+    },
+    "cleanSession": {
+      "default": ""
+    },
+    "optSession": {
+      "default": ""
+    },
+    "job": {
+      "default": ""
+    },
+    "emptyTicket": {"default": ""},
+    "cleanReview": {
+      "default": ""
+    },
+    "mapReview": {
+      "default": ""
+    },
+    "optReview": {
+      "default": ""
+    }
+  },
+  "colours": {
+    "surface": "controlBackgroundColor",
+    "chosen": "#659AD64A",
+    "sectionText": "secondaryLabelColor",
+    "selectedSurface": "#659AD64A"
+  },
+  "window": {
+    "id": "moleDashboardWindow",
+    "title": "Mole UI",
+    "size": {
+      "width": 1090,
+      "height": 760
+    },
+    "minsize": {
+      "width": 914,
+      "height": 700
+    },
+    "frameautosave": true,
+    "blur": false,
+    "padding": 0,
+    "root": {
+      "type": "view",
+      "layout": "stack",
+      "events": [
+        {
+          "triggers": "launched",
+          "action": [
+            {
+              "type": "script",
+              "src": "scripts/navigate.py",
+              "args": [
+                "appearance",
+                "{var:theme}"
+              ],
+              "async": false
+            },
+            {
+              "type": "script",
+              "src": "scripts/navigate.py",
+              "args": [
+                "switch",
+                "{var:entry}",
+                "{var:appSession}",
+                "{var:mapSession}"
+              ],
+              "async": false
+            },
+            {
+              "type": "script",
+              "src": "scripts/navigate.py",
+              "args": [
+                "load",
+                "{var:entry}",
+                "{var:appSession}",
+                "{var:mapSession}"
+              ],
+              "async": true
+            }
+          ]
+        }
+      ],
+      "shortcuts": [
+        {
+          "shortcut": "⎋",
+          "action": {
+            "type": "script",
+            "src": "scripts/navigate.py",
+            "args": [
+              "menu",
+              "escape",
+              "{var:menuOpen}"
+            ],
+            "async": false
+          }
+        }
+      ],
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "view",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 40
+                }
+              },
+              "layout": "border",
+              "spacing": 6,
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "components": [
+                    {
+                      "type": "label",
+                      "id": "sectionTitle",
+                      "text": "System status",
+                      "font": {
+                        "size": 22,
+                        "weight": "semibold"
+                      },
+                      "colour": "labelColor",
+                      "linebreak": "truncatetail",
+                      "constraints": {
+                        "region": "left",
+                        "size": {
+                          "width": 155,
+                          "height": 30
+                        },
+                        "position": "centre"
+                      }
+                    },
+                    {
+                      "type": "view",
+                      "layout": "grid",
+                      "components": [
+                        {
+                          "type": "view",
+                          "layout": "stack",
+                          "components": [
+                            {
+                              "type": "button",
+                              "id": "navclean",
+                              "text": "Clean",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": [
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "switch",
+                                        "clean",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": false
+                                    },
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "load",
+                                        "clean",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "bordered": false,
+                              "font": {
+                                "size": 13,
+                                "weight": "medium"
+                              }
+                            }
+                          ],
+                          "id": "bgclean",
+                          "cornerradius": 6
+                        },
+                        {
+                          "type": "view",
+                          "layout": "stack",
+                          "components": [
+                            {
+                              "type": "button",
+                              "id": "navuninstall",
+                              "text": "Uninstall",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": [
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "switch",
+                                        "uninstall",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": false
+                                    },
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "load",
+                                        "uninstall",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "bordered": false,
+                              "font": {
+                                "size": 13,
+                                "weight": "medium"
+                              }
+                            }
+                          ],
+                          "id": "bguninstall",
+                          "cornerradius": 6
+                        },
+                        {
+                          "type": "view",
+                          "layout": "stack",
+                          "components": [
+                            {
+                              "type": "button",
+                              "id": "navoptimize",
+                              "text": "Optimize",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": [
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "switch",
+                                        "optimize",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": false
+                                    },
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "load",
+                                        "optimize",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "bordered": false,
+                              "font": {
+                                "size": 13,
+                                "weight": "medium"
+                              }
+                            }
+                          ],
+                          "id": "bgoptimize",
+                          "cornerradius": 6
+                        },
+                        {
+                          "type": "view",
+                          "layout": "stack",
+                          "components": [
+                            {
+                              "type": "button",
+                              "id": "navanalyze",
+                              "text": "Analyze",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": [
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "switch",
+                                        "analyze",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": false
+                                    },
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "load",
+                                        "analyze",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "bordered": false,
+                              "font": {
+                                "size": 13,
+                                "weight": "medium"
+                              }
+                            }
+                          ],
+                          "id": "bganalyze",
+                          "cornerradius": 6
+                        },
+                        {
+                          "type": "view",
+                          "layout": "stack",
+                          "components": [
+                            {
+                              "type": "button",
+                              "id": "navstatus",
+                              "text": "Status",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": [
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "switch",
+                                        "status",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": false
+                                    },
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/navigate.py",
+                                      "args": [
+                                        "load",
+                                        "status",
+                                        "{var:appSession}",
+                                        "{var:mapSession}"
+                                      ],
+                                      "async": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "bordered": false,
+                              "font": {
+                                "size": 13,
+                                "weight": "medium"
+                              }
+                            }
+                          ],
+                          "id": "bgstatus",
+                          "cornerradius": 6
+                        }
+                      ],
+                      "rows": 1,
+                      "cols": 5,
+                      "spacing": 3,
+                      "padding": 3,
+                      "constraints": {
+                        "region": "centre",
+                        "size": {
+                          "width": 452,
+                          "height": 40
+                        },
+                        "position": "centre"
+                      },
+                      "cornerradius": 10,
+                      "background": "surface",
+                      "border": {
+                        "width": 1,
+                        "colour": "separatorColor"
+                      },
+                      "id": "navBar"
+                    },
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "spacing": 8,
+                      "constraints": {
+                        "region": "right",
+                        "size": {
+                          "width": 155
+                        }
+                      },
+                      "components": [
+                        {
+                          "type": "button",
+                          "id": "theme",
+                          "text": "",
+                          "events": [
+                            {
+                              "triggers": "actioned",
+                              "action": {
+                                "type": "script",
+                                "src": "scripts/navigate.py",
+                                "args": [
+                                  "menu",
+                                  "themeMenu",
+                                  "{var:menuOpen}"
+                                ],
+                                "async": false
+                              }
+                            }
+                          ],
+                          "image": {
+                            "type": "symbol",
+                            "src": "circle.lefthalf.filled",
+                            "size": {
+                              "width": 16,
+                              "height": 16
+                            }
+                          },
+                          "tooltip": "Appearance",
+                          "accessibility": {
+                            "label": "Appearance"
+                          },
+                          "constraints": {
+                            "region": "right",
+                            "size": {
+                              "width": 40
+                            }
+                          },
+                          "enabled": true
+                        },
+                        {
+                          "type": "button",
+                          "id": "refresh",
+                          "text": "",
+                          "events": [
+                            {
+                              "triggers": "actioned",
+                              "action": [
+                                {
+                                  "type": "json",
+                                  "src": {
+                                    "update": {
+                                      "ids": {
+                                        "refresh": {
+                                          "enabled": false
+                                        },
+                                        "hardware": {
+                                          "text": "Refreshing system status…"
+                                        }
+                                      },
+                                      "relayout": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "script",
+                                  "src": "scripts/dashboard.py",
+                                  "args": [
+                                    "status"
+                                  ],
+                                  "async": true
+                                }
+                              ]
+                            }
+                          ],
+                          "image": {
+                            "type": "symbol",
+                            "src": "arrow.clockwise",
+                            "size": {
+                              "width": 16,
+                              "height": 16
+                            }
+                          },
+                          "tooltip": "Refresh (⌘R)",
+                          "accessibility": {
+                            "label": "Refresh (⌘R)"
+                          },
+                          "constraints": {
+                            "region": "centre",
+                            "size": {
+                              "width": 40,
+                              "height": 40
+                            },
+                            "position": "right"
+                          },
+                          "enabled": false,
+                          "shortcut": "⌘R",
+                          "hidden": true
+                        }
+                      ]
+                    }
+                  ],
+                  "constraints": {
+                    "region": "top",
+                    "size": {
+                      "height": 40
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "view",
+              "layout": "stack",
+              "components": [
+                "{file:components/clean-page.json}",
+                "{file:components/uninstall-page.json}",
+                "{file:components/optimize-page.json}",
+                "{file:components/analyze-page.json}",
+                "{file:components/status-page.json}"
+              ],
+              "constraints": {
+                "region": "centre"
+              }
+            }
+          ],
+          "spacing": 12
+        },
+        {
+          "type": "button",
+          "id": "menuBackdrop",
+          "text": "",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/navigate.py",
+                "args": [
+                  "menu",
+                  "none",
+                  "{var:menuOpen}"
+                ],
+                "async": false
+              }
+            }
+          ],
+          "hidden": true,
+          "bordered": false,
+          "accessibility": {
+            "label": "Dismiss menu"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "grid",
+          "components": [
+            {
+              "type": "button",
+              "id": "optionAuto",
+              "text": "",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "theme",
+                        "inherit"
+                      ],
+                      "async": false
+                    }
+                  ]
+                }
+              ],
+              "bordered": false,
+              "image": {
+                "type": "symbol",
+                "src": "circle.lefthalf.filled",
+                "size": {
+                  "width": 17,
+                  "height": 17
+                }
+              },
+              "tooltip": "Auto",
+              "accessibility": {
+                "label": "Auto"
+              }
+            },
+            {
+              "type": "button",
+              "id": "optionLight",
+              "text": "",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "theme",
+                        "light"
+                      ],
+                      "async": false
+                    }
+                  ]
+                }
+              ],
+              "bordered": false,
+              "image": {
+                "type": "symbol",
+                "src": "sun.max",
+                "size": {
+                  "width": 17,
+                  "height": 17
+                }
+              },
+              "tooltip": "Light",
+              "accessibility": {
+                "label": "Light"
+              }
+            },
+            {
+              "type": "button",
+              "id": "optionDark",
+              "text": "",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "theme",
+                        "dark"
+                      ],
+                      "async": false
+                    }
+                  ]
+                }
+              ],
+              "bordered": false,
+              "image": {
+                "type": "symbol",
+                "src": "moon",
+                "size": {
+                  "width": 17,
+                  "height": 17
+                }
+              },
+              "tooltip": "Dark",
+              "accessibility": {
+                "label": "Dark"
+              }
+            }
+          ],
+          "rows": 3,
+          "cols": 1,
+          "spacing": 3,
+          "padding": 4,
+          "id": "themeMenu",
+          "hidden": true,
+          "background": "windowBackgroundColor",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          },
+          "cornerradius": 6,
+          "constraints": {
+            "position": "topright",
+            "size": {
+              "width": 40,
+              "height": 116
+            },
+            "insets": {
+              "top": 48,
+              "right": 0
+            }
+          }
+        },
+        {
+          "type": "view",
+          "layout": "grid",
+          "components": [
+            {
+              "type": "button",
+              "id": "size10",
+              "text": "10 / page",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "size",
+                        "{var:appSession}",
+                        "10"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "function",
+                      "src": "appTable",
+                      "args": "scrolltop"
+                    }
+                  ]
+                }
+              ],
+              "bordered": false
+            },
+            {
+              "type": "button",
+              "id": "size20",
+              "text": "20 / page",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "size",
+                        "{var:appSession}",
+                        "20"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "function",
+                      "src": "appTable",
+                      "args": "scrolltop"
+                    }
+                  ]
+                }
+              ],
+              "bordered": false
+            },
+            {
+              "type": "button",
+              "id": "size30",
+              "text": "30 / page",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "size",
+                        "{var:appSession}",
+                        "30"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "function",
+                      "src": "appTable",
+                      "args": "scrolltop"
+                    }
+                  ]
+                }
+              ],
+              "bordered": false
+            },
+            {
+              "type": "button",
+              "id": "size50",
+              "text": "50 / page",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "menu",
+                        "none",
+                        "{var:menuOpen}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "size",
+                        "{var:appSession}",
+                        "50"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "function",
+                      "src": "appTable",
+                      "args": "scrolltop"
+                    }
+                  ]
+                }
+              ],
+              "bordered": false
+            }
+          ],
+          "rows": 4,
+          "cols": 1,
+          "spacing": 3,
+          "padding": 4,
+          "id": "sizeMenu",
+          "hidden": true,
+          "background": "windowBackgroundColor",
+          "border": {
+            "width": 1,
+            "colour": "separatorColor"
+          },
+          "cornerradius": 6,
+          "constraints": {
+            "position": "topright",
+            "size": {
+              "width": 112,
+              "height": 153
+            },
+            "insets": {
+              "top": 128,
+              "right": 0
+            }
+          }
+        }
+      ],
+      "id": "dashboardRoot",
+      "appearance": "{var:theme}",
+      "background": "windowBackgroundColor",
+      "padding": 16,
+      "focusable": true,
+      "focus": true
+    }
+  },
+  "iconpath": "icon.png",
+  "pulse": {
+    "src": "scripts/navigate.py",
+    "interval": 0,
+    "intervalmode": "delay",
+    "args": [
+      "tick",
+      "{var:tab}",
+      "{var:watch}",
+      "{var:appSession}",
+      "{var:job}"
+    ]
+  }
+}

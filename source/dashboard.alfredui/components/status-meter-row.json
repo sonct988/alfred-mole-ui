@@ -1,0 +1,58 @@
+{
+  "type": "view",
+  "layout": "border",
+  "spacing": 8,
+  "components": [
+    {
+      "type": "label",
+      "text": "{param:label}",
+      "font": {
+        "size": 12,
+        "weight": "regular"
+      },
+      "colour": "secondaryLabelColor",
+      "linebreak": "truncatetail",
+      "constraints": {
+        "region": "left",
+        "size": {
+          "width": 60
+        }
+      }
+    },
+    {
+      "type": "progress",
+      "id": "{param:prefix}Bar",
+      "style": "linear",
+      "thickness": 6,
+      "progress": 0,
+      "hidden": true,
+      "colour": "{param:colour}",
+      "constraints": {
+        "region": "centre",
+        "position": "centre",
+        "stretch": "horizontal",
+        "size": {
+          "height": 6
+        }
+      }
+    },
+    {
+      "type": "label",
+      "text": "—",
+      "font": {
+        "size": 12,
+        "weight": "medium",
+        "monospaced": "digits"
+      },
+      "colour": "labelColor",
+      "linebreak": "truncatetail",
+      "constraints": {
+        "region": "right",
+        "size": {
+          "width": 208
+        }
+      },
+      "id": "{param:prefix}Value"
+    }
+  ]
+}

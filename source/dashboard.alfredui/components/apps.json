@@ -1,0 +1,1002 @@
+{
+  "type": "view",
+  "layout": "stack",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "textfield",
+              "id": "findApp",
+              "placeholder": "Search apps, bundle IDs or paths",
+              "constraints": {
+                "region": "centre"
+              },
+              "events": [
+                {
+                  "triggers": "typingstopped",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "search",
+                        "{var:appSession}",
+                        "{value:self.text}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "function",
+                      "src": "appTable",
+                      "args": "scrolltop"
+                    }
+                  ]
+                },
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "search",
+                        "{var:appSession}",
+                        "{value:self.text}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "function",
+                      "src": "appTable",
+                      "args": "scrolltop"
+                    },
+                    {
+                      "type": "json",
+                      "src": {
+                        "update": {
+                          "ids": {
+                            "appTable": {
+                              "focus": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "textinsets": {
+                "horizontal": 12,
+                "vertical": 10
+              }
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "grid",
+                  "components": [
+                    {
+                      "type": "button",
+                      "id": "sortName",
+                      "text": "Name",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "script",
+                              "src": "scripts/uninstall.py",
+                              "args": [
+                                "uninstall",
+                                "sort",
+                                "{var:appSession}",
+                                "Name"
+                              ],
+                              "async": false
+                            },
+                            {
+                              "type": "function",
+                              "src": "appTable",
+                              "args": "scrolltop"
+                            }
+                          ]
+                        }
+                      ],
+                      "bordered": false,
+                      "font": {
+                        "size": 12,
+                        "weight": "medium"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "sortSource",
+                      "text": "App",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "script",
+                              "src": "scripts/uninstall.py",
+                              "args": [
+                                "uninstall",
+                                "sort",
+                                "{var:appSession}",
+                                "Source"
+                              ],
+                              "async": false
+                            },
+                            {
+                              "type": "function",
+                              "src": "appTable",
+                              "args": "scrolltop"
+                            }
+                          ]
+                        }
+                      ],
+                      "bordered": false,
+                      "font": {
+                        "size": 12,
+                        "weight": "medium"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "sortSize",
+                      "text": "Size",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "script",
+                              "src": "scripts/uninstall.py",
+                              "args": [
+                                "uninstall",
+                                "sort",
+                                "{var:appSession}",
+                                "Size"
+                              ],
+                              "async": false
+                            },
+                            {
+                              "type": "function",
+                              "src": "appTable",
+                              "args": "scrolltop"
+                            }
+                          ]
+                        }
+                      ],
+                      "bordered": false,
+                      "font": {
+                        "size": 12,
+                        "weight": "medium"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "sortUsed",
+                      "text": "Last Used",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "script",
+                              "src": "scripts/uninstall.py",
+                              "args": [
+                                "uninstall",
+                                "sort",
+                                "{var:appSession}",
+                                "Used"
+                              ],
+                              "async": false
+                            },
+                            {
+                              "type": "function",
+                              "src": "appTable",
+                              "args": "scrolltop"
+                            }
+                          ]
+                        }
+                      ],
+                      "bordered": false,
+                      "font": {
+                        "size": 12,
+                        "weight": "medium"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "sortDate",
+                      "text": "Installed ↓",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "script",
+                              "src": "scripts/uninstall.py",
+                              "args": [
+                                "uninstall",
+                                "sort",
+                                "{var:appSession}",
+                                "Date"
+                              ],
+                              "async": false
+                            },
+                            {
+                              "type": "function",
+                              "src": "appTable",
+                              "args": "scrolltop"
+                            }
+                          ]
+                        }
+                      ],
+                      "bordered": false,
+                      "font": {
+                        "size": 12,
+                        "weight": "medium"
+                      }
+                    }
+                  ],
+                  "cols": 5,
+                  "rows": 1,
+                  "spacing": 2,
+                  "constraints": {
+                    "region": "centre"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "stack",
+                  "components": [
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "components": [
+                        {
+                          "type": "label",
+                          "id": "pageCaption",
+                          "text": "10 / page",
+                          "colour": "labelColor",
+                          "font": {
+                            "size": 12
+                          },
+                          "linebreak": "truncatetail",
+                          "constraints": {
+                            "region": "centre",
+                            "size": {
+                              "height": 18
+                            },
+                            "position": "centre",
+                            "stretch": "horizontal"
+                          },
+                          "textalign": "centre"
+                        },
+                        {
+                          "type": "imageview",
+                          "image": {
+                            "type": "symbol",
+                            "src": "chevron.down",
+                            "size": {
+                              "width": 9,
+                              "height": 6
+                            }
+                          },
+                          "resize": "fit",
+                          "constraints": {
+                            "region": "right",
+                            "position": "centre",
+                            "size": {
+                              "width": 10,
+                              "height": 7
+                            }
+                          }
+                        }
+                      ],
+                      "padding": 9
+                    },
+                    {
+                      "type": "button",
+                      "id": "pageSize",
+                      "text": "",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/uninstall.py",
+                            "args": [
+                              "menu",
+                              "sizeMenu",
+                              "{var:menuOpen}"
+                            ],
+                            "async": false
+                          }
+                        }
+                      ],
+                      "constraints": {
+                        "region": "centre"
+                      },
+                      "tooltip": "Apps per page",
+                      "bordered": false
+                    }
+                  ],
+                  "background": "#8492A51A",
+                  "cornerradius": 6,
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 112
+                    }
+                  },
+                  "border": {
+                    "width": 1,
+                    "colour": "separatorColor"
+                  }
+                }
+              ],
+              "spacing": 8,
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 582
+                }
+              }
+            }
+          ],
+          "spacing": 12,
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 40
+            }
+          }
+        },
+        {
+          "type": "view",
+          "layout": "stack",
+          "components": [
+            {
+              "type": "dataview",
+              "id": "appTable",
+              "constraints": {
+                "region": "centre"
+              },
+              "data": {
+                "type": "basic",
+                "src": []
+              },
+              "cell": {
+                "height": 54,
+                "root": "{file:components/app-row.json}",
+                "selected": {
+                  "appCell.background": "#438EDB45",
+                  "appName.colour": "labelColor",
+                  "appCell.border": {
+                    "width": 1,
+                    "colour": "controlAccentColor"
+                  }
+                },
+                "init": {
+                  "appCell.background": null,
+                  "appCell.border": {
+                    "width": 0,
+                    "colour": "separatorColor"
+                  }
+                }
+              },
+              "behaviour": {
+                "selection": {
+                  "allowempty": false
+                }
+              },
+              "placeholder": "No matching applications"
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          },
+          "shortcuts": [
+            {
+              "shortcut": "F",
+              "action": {
+                "type": "json",
+                "src": {
+                  "update": {
+                    "ids": {
+                      "findApp": {
+                        "focus": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "shortcut": " ",
+              "action": {
+                "type": "script",
+                "src": "scripts/uninstall.py",
+                "args": [
+                  "uninstall",
+                  "toggle",
+                  "{var:appSession}",
+                  "{value:appTable.selected.appIndex}"
+                ],
+                "async": false
+              }
+            },
+            {
+              "shortcut": "␣",
+              "action": {
+                "type": "script",
+                "src": "scripts/uninstall.py",
+                "args": [
+                  "uninstall",
+                  "toggle",
+                  "{var:appSession}",
+                  "{value:appTable.selected.appIndex}"
+                ],
+                "async": false
+              }
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "button",
+                  "id": "prev",
+                  "text": "Previous",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "script",
+                          "src": "scripts/uninstall.py",
+                          "args": [
+                            "uninstall",
+                            "prev",
+                            "{var:appSession}"
+                          ],
+                          "async": false
+                        },
+                        {
+                          "type": "function",
+                          "src": "appTable",
+                          "args": "scrolltop"
+                        }
+                      ]
+                    }
+                  ],
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 78
+                    }
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "appPages",
+                  "text": "Page 1 of 1",
+                  "font": {
+                    "size": 12,
+                    "weight": "regular"
+                  },
+                  "colour": "secondaryLabelColor",
+                  "linebreak": "truncatetail",
+                  "textalign": "centre",
+                  "constraints": {
+                    "region": "centre",
+                    "size": {
+                      "height": 18
+                    },
+                    "position": "centre",
+                    "stretch": "horizontal"
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "next",
+                  "text": "Next",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "script",
+                          "src": "scripts/uninstall.py",
+                          "args": [
+                            "uninstall",
+                            "next",
+                            "{var:appSession}"
+                          ],
+                          "async": false
+                        },
+                        {
+                          "type": "function",
+                          "src": "appTable",
+                          "args": "scrolltop"
+                        }
+                      ]
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 78
+                    }
+                  }
+                }
+              ],
+              "spacing": 10,
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 278
+                }
+              }
+            },
+            {
+              "type": "view",
+              "layout": "grid",
+              "components": [
+                {
+                  "type": "button",
+                  "id": "clear",
+                  "text": "Clear selection",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/uninstall.py",
+                        "args": [
+                          "uninstall",
+                          "clear",
+                          "{var:appSession}"
+                        ],
+                        "async": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "scan",
+                  "text": "Preview files…",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "json",
+                          "src": {
+                            "update": {
+                              "ids": {
+                                "activity": {
+                                  "text": "Scanning selected apps and related files…   ·   Dry run only"
+                                },
+                                "continueApp": {
+                                  "enabled": false
+                                },
+                                "scanClock": {
+                                  "hidden": false
+                                },
+                                "appList": {
+                                  "hidden": true
+                                },
+                                "reviewPanel": {
+                                  "hidden": true
+                                },
+                                "navBar": {
+                                  "hidden": true
+                                },
+                                "scanTitle": {
+                                  "text": "Checking related files"
+                                },
+                                "scanDetail": {
+                                  "text": "Mole is preparing the plan…"
+                                }
+                              },
+                              "relayout": true
+                            },
+                            "pulse": {
+                              "interval": 1
+                            },
+                            "variables": {
+                              "watch": "scanning"
+                            }
+                          }
+                        },
+                        {
+                          "type": "script",
+                          "src": "scripts/uninstall.py",
+                          "args": [
+                            "uninstall",
+                            "preview",
+                            "{var:appSession}",
+                            "{value:withData.checked}"
+                          ],
+                          "async": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "spacing": 10,
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 306
+                }
+              },
+              "rows": 1,
+              "cols": 2
+            },
+            {
+              "type": "checkbox",
+              "id": "withData",
+              "text": "Include personal data",
+              "checked": false,
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "width": 174,
+                  "height": 22
+                },
+                "position": "centre"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 34
+            }
+          }
+        }
+      ],
+      "id": "appList",
+      "spacing": 12,
+      "hidden": true,
+      "shortcuts": [
+        {
+          "shortcut": "↓",
+          "action": [
+            {
+              "type": "json",
+              "src": {
+                "update": {
+                  "ids": {
+                    "appTable": {
+                      "focus": true
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "function",
+              "src": "appTable",
+              "args": "selectnext"
+            }
+          ]
+        },
+        {
+          "shortcut": "↑",
+          "action": [
+            {
+              "type": "json",
+              "src": {
+                "update": {
+                  "ids": {
+                    "appTable": {
+                      "focus": true
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "function",
+              "src": "appTable",
+              "args": "selectprevious"
+            }
+          ]
+        },
+        {
+          "shortcut": "⌘F",
+          "action": {
+            "type": "json",
+            "src": {
+              "update": {
+                "ids": {
+                  "findApp": {
+                    "focus": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "markdownarea",
+          "id": "report",
+          "text": "",
+          "font": {
+            "size": 14
+          },
+          "linespacing": 3,
+          "paragraphspacing": 10,
+          "listspacing": 5,
+          "urischemes": [],
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "start"
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "button",
+              "id": "back",
+              "text": "Back to apps",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/uninstall.py",
+                    "args": [
+                      "uninstall",
+                      "back",
+                      "{var:appSession}"
+                    ],
+                    "async": false
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 138
+                }
+              },
+              "tooltip": "Return to the mo u list"
+            },
+            {
+              "type": "label",
+              "id": "warning",
+              "text": "Mole checks the plan again before confirmation.",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "colour": "secondaryLabelColor",
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "button",
+              "id": "continueApp",
+              "text": "Uninstall…",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "json",
+                      "src": {
+                        "update": {
+                          "ids": {
+                            "reviewPanel": {
+                              "hidden": true
+                            },
+                            "scanClock": {
+                              "hidden": false
+                            },
+                            "activity": {
+                              "text": "Waiting for Mole · Nothing removed yet"
+                            },
+                            "navBar": {
+                              "hidden": true
+                            },
+                            "scanTitle": {
+                              "text": "Verifying removal plan"
+                            },
+                            "scanDetail": {
+                              "text": "Mole is preparing the plan…"
+                            }
+                          },
+                          "relayout": true
+                        },
+                        "variables": {
+                          "watch": "waiting",
+                          "promptID": ""
+                        },
+                        "pulse": {
+                          "interval": 0.7
+                        }
+                      }
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/uninstall.py",
+                      "args": [
+                        "uninstall",
+                        "prepare",
+                        "{var:appSession}"
+                      ],
+                      "async": true
+                    }
+                  ]
+                }
+              ],
+              "enabled": false,
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 188
+                }
+              },
+              "tooltip": "Check the live plan in Alfred"
+            }
+          ],
+          "spacing": 12,
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 34
+            }
+          }
+        }
+      ],
+      "id": "reviewPanel",
+      "hidden": true,
+      "spacing": 12
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "markdownarea",
+          "id": "liveReport",
+          "text": "",
+          "font": {
+            "size": 14
+          },
+          "linespacing": 3,
+          "paragraphspacing": 10,
+          "listspacing": 5,
+          "urischemes": [],
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "start"
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "button",
+              "id": "decline",
+              "text": "Cancel",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/uninstall.py",
+                    "args": [
+                      "answer",
+                      "{var:appSession}",
+                      "{var:promptID}",
+                      "cancel"
+                    ],
+                    "async": false
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 125
+                }
+              }
+            },
+            {
+              "type": "button",
+              "id": "approve",
+              "text": "Confirm removal",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/uninstall.py",
+                    "args": [
+                      "answer",
+                      "{var:appSession}",
+                      "{var:promptID}",
+                      "remove"
+                    ],
+                    "async": false
+                  },
+                  "confirm": {
+                    "message": "Remove the listed apps and files?",
+                    "informativetext": "This sends your confirmation to the waiting Mole process. Review personal data before continuing.",
+                    "confirmbuttontext": "Remove"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 180
+                }
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 38
+            }
+          }
+        }
+      ],
+      "spacing": 12,
+      "id": "livePanel",
+      "hidden": true
+    }
+  ],
+  "id": "appsPanel"
+}

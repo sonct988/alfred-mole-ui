@@ -1,0 +1,269 @@
+{
+  "type": "view",
+  "layout": "stack",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "label",
+          "id": "optInfo",
+          "text": "System maintenance   ·   Preview first",
+          "colour": "secondaryLabelColor",
+          "font": {
+            "size": 12
+          },
+          "linebreak": "truncatetail",
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 20
+            },
+            "position": "centre",
+            "stretch": "horizontal"
+          }
+        },
+        {
+          "type": "markdownarea",
+          "id": "optReport",
+          "text": "## System maintenance\n\nChoose **Preview tasks** to check what Mole recommends. No changes are made during the preview.\n\n### Before applying\n\nSave your work. Maintenance may restart services or clear caches. If a task needs attention, the report will explain what to do.",
+          "font": {
+            "size": 14
+          },
+          "linespacing": 3,
+          "paragraphspacing": 10,
+          "listspacing": 5,
+          "urischemes": [],
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "start"
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "button",
+              "id": "optScan",
+              "text": "Preview tasks",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "json",
+                      "src": {
+                        "update": {
+                          "ids": {
+                            "optMain": {
+                              "hidden": true
+                            },
+                            "optWait": {
+                              "hidden": false
+                            },
+                            "navBar": {
+                              "hidden": true
+                            },
+                            "optWaitTitle": {
+                              "text": "Checking maintenance tasks"
+                            }
+                          },
+                          "relayout": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/work.py",
+                      "args": [
+                        "opt",
+                        "preview",
+                        "{var:optReview}"
+                      ],
+                      "async": true
+                    }
+                  ]
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 165
+                }
+              }
+            },
+            {
+              "type": "label",
+              "id": "optNote",
+              "text": "Review tasks before applying changes",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "button",
+              "id": "optApply",
+              "text": "Apply optimizations…",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "json",
+                      "src": {
+                        "update": {
+                          "ids": {
+                            "optMain": {
+                              "hidden": true
+                            },
+                            "optWait": {
+                              "hidden": false
+                            },
+                            "navBar": {
+                              "hidden": true
+                            },
+                            "optWaitTitle": {
+                              "text": "Applying optimizations…"
+                            }
+                          },
+                          "relayout": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/work.py",
+                      "args": [
+                        "opt",
+                        "apply",
+                        "{var:optReview}"
+                      ],
+                      "async": true
+                    }
+                  ],
+                  "confirm": {
+                    "message": "Apply Mole optimizations?",
+                    "informativetext": "Mole checks tasks again and may restart services, flush caches or change system settings. Tasks requiring unavailable permissions may be skipped.",
+                    "confirmbuttontext": "Apply"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 205
+                }
+              },
+              "enabled": false
+            }
+          ],
+          "spacing": 10,
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 40
+            }
+          }
+        }
+      ],
+      "spacing": 12,
+      "id": "optMain"
+    },
+    {
+      "type": "view",
+      "layout": "stack",
+      "components": [
+        {
+          "type": "view",
+          "layout": "inline",
+          "components": [
+            {
+              "type": "imageview",
+              "image": {
+                "type": "symbol",
+                "src": "gearshape.2.fill",
+                "size": {
+                  "width": 90,
+                  "height": 90
+                }
+              },
+              "resize": "fit",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "width": 100,
+                  "height": 104
+                },
+                "position": "centre"
+              }
+            },
+            {
+              "type": "label",
+              "id": "optWaitTitle",
+              "text": "Checking maintenance tasks",
+              "colour": "labelColor",
+              "font": {
+                "size": 21,
+                "weight": "semibold"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 32
+                }
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "label",
+              "id": "optWaitDetail",
+              "text": "Waiting for Mole…",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "bottom",
+                "size": {
+                  "height": 28
+                }
+              },
+              "textalign": "centre"
+            }
+          ],
+          "direction": "vertical",
+          "spacing": 14,
+          "constraints": {
+            "position": "centre",
+            "stretch": "horizontal",
+            "size": {
+              "height": 210
+            }
+          }
+        }
+      ],
+      "id": "optWait",
+      "hidden": true
+    }
+  ],
+  "id": "optimizePage",
+  "hidden": true
+}

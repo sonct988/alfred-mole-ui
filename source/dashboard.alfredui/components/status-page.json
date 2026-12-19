@@ -1,0 +1,140 @@
+{
+  "type": "view",
+  "layout": "stack",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "label",
+          "id": "hardware",
+          "text": "Reading system status…",
+          "font": {
+            "size": 12,
+            "weight": "regular"
+          },
+          "colour": "secondaryLabelColor",
+          "linebreak": "truncatetail",
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 20
+            }
+          }
+        },
+        {
+          "type": "view",
+          "layout": "stack",
+          "constraints": {
+            "region": "centre"
+          },
+          "components": [
+            "{file:components/status.json}"
+          ]
+        },
+        {
+          "type": "view",
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 34
+            }
+          },
+          "layout": "border",
+          "components": [
+            {
+              "type": "button",
+              "id": "analyze",
+              "text": "Analyze disks",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "switch",
+                        "analyze",
+                        "{var:appSession}",
+                        "{var:mapSession}"
+                      ],
+                      "async": false
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/navigate.py",
+                      "args": [
+                        "load",
+                        "analyze",
+                        "{var:appSession}",
+                        "{var:mapSession}"
+                      ],
+                      "async": true
+                    }
+                  ]
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 142
+                }
+              }
+            },
+            {
+              "type": "label",
+              "id": "updated",
+              "text": "Updated —   ·   Auto 5 s",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "colour": "secondaryLabelColor",
+              "linebreak": "truncatetail",
+              "textalign": "centre",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 20
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            },
+            {
+              "type": "button",
+              "id": "terminal",
+              "text": "Full Status in Terminal…",
+              "shortcut": "⌘T",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/dashboard.py",
+                    "args": [
+                      "terminal"
+                    ]
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 192
+                }
+              }
+            }
+          ],
+          "id": "statusFooter",
+          "hidden": true
+        }
+      ],
+      "spacing": 8
+    }
+  ],
+  "id": "statusPage",
+  "hidden": true
+}

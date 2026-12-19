@@ -1,0 +1,121 @@
+{
+  "type": "view",
+  "layout": "stack",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "label",
+          "id": "activity",
+          "text": "Reading installed apps…",
+          "colour": "secondaryLabelColor",
+          "font": {
+            "size": 12
+          },
+          "linebreak": "truncatetail",
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 20
+            },
+            "position": "centre",
+            "stretch": "horizontal"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "stack",
+          "components": [
+            "{file:components/apps.json}",
+            {
+              "type": "view",
+              "layout": "stack",
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "inline",
+                  "components": [
+                    {
+                      "type": "imageview",
+                      "image": {
+                        "type": "symbol",
+                        "src": "square.grid.2x2.fill",
+                        "size": {
+                          "width": 90,
+                          "height": 90
+                        }
+                      },
+                      "resize": "fit",
+                      "constraints": {
+                        "region": "top",
+                        "size": {
+                          "width": 100,
+                          "height": 104
+                        },
+                        "position": "centre"
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "scanTitle",
+                      "text": "Reading applications",
+                      "colour": "labelColor",
+                      "font": {
+                        "size": 21,
+                        "weight": "semibold"
+                      },
+                      "linebreak": "truncatetail",
+                      "constraints": {
+                        "region": "top",
+                        "size": {
+                          "height": 32
+                        }
+                      },
+                      "textalign": "centre"
+                    },
+                    {
+                      "type": "label",
+                      "id": "scanDetail",
+                      "text": "Checking versions, install dates and last use…",
+                      "colour": "secondaryLabelColor",
+                      "font": {
+                        "size": 12
+                      },
+                      "linebreak": "truncatetail",
+                      "constraints": {
+                        "region": "bottom",
+                        "size": {
+                          "height": 28
+                        }
+                      },
+                      "textalign": "centre"
+                    }
+                  ],
+                  "direction": "vertical",
+                  "spacing": 14,
+                  "constraints": {
+                    "position": "centre",
+                    "stretch": "horizontal",
+                    "size": {
+                      "height": 210
+                    }
+                  }
+                }
+              ],
+              "id": "scanClock",
+              "hidden": true
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          }
+        }
+      ],
+      "spacing": 8
+    }
+  ],
+  "id": "uninstallPage",
+  "hidden": true
+}

@@ -1,0 +1,191 @@
+{
+  "type": "view",
+  "layout": "border",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "button",
+          "id": "treeArrow{param:suffix}",
+          "text": "",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/work.py",
+                "args": [
+                  "clean",
+                  "expand",
+                  "{var:cleanSession}",
+                  "{data:key}",
+                  "{value:cleanQuery.text}"
+                ],
+                "async": false
+              }
+            }
+          ],
+          "image": {
+            "type": "symbol",
+            "src": "chevron.right",
+            "size": {
+              "width": 10,
+              "height": 10
+            }
+          },
+          "bordered": false,
+          "constraints": {
+            "region": "left",
+            "size": {
+              "width": 26,
+              "height": 34
+            },
+            "position": "centre"
+          },
+          "accessibility": {
+            "label": "Expand or collapse group"
+          },
+          "hidden": true
+        },
+        {
+          "type": "button",
+          "id": "mark{param:suffix}",
+          "text": "",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/work.py",
+                "args": [
+                  "clean",
+                  "toggle",
+                  "{var:cleanSession}",
+                  "{data:key}",
+                  "{value:cleanQuery.text}"
+                ],
+                "async": false
+              }
+            }
+          ],
+          "image": {
+            "type": "symbol",
+            "src": "square",
+            "size": {
+              "width": 17,
+              "height": 17
+            }
+          },
+          "bordered": false,
+          "constraints": {
+            "region": "right",
+            "size": {
+              "width": 34,
+              "height": 34
+            },
+            "position": "centre"
+          },
+          "accessibility": {
+            "label": "Select item"
+          }
+        }
+      ],
+      "constraints": {
+        "region": "left",
+        "size": {
+          "width": 60
+        }
+      }
+    },
+    {
+      "type": "view",
+      "layout": "stack",
+      "components": [
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "groupTitle{param:suffix}",
+              "text": "",
+              "colour": "labelColor",
+              "font": {
+                "size": 13,
+                "weight": "semibold"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            },
+            {
+              "type": "label",
+              "id": "groupDetail{param:suffix}",
+              "text": "",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "bottom",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "centre",
+            "size": {
+              "height": 39
+            },
+            "position": "centre",
+            "stretch": "horizontal"
+          }
+        },
+        {
+          "type": "button",
+          "id": "expand{param:suffix}",
+          "text": "",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/work.py",
+                "args": [
+                  "clean",
+                  "expand",
+                  "{var:cleanSession}",
+                  "{data:key}",
+                  "{value:cleanQuery.text}"
+                ],
+                "async": false
+              }
+            }
+          ],
+          "bordered": false,
+          "accessibility": {
+            "label": "Open row"
+          },
+          "hidden": true
+        }
+      ],
+      "constraints": {
+        "region": "centre"
+      }
+    }
+  ],
+  "spacing": 5
+}
