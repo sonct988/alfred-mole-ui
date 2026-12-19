@@ -10,13 +10,13 @@ Mole UI is an independent Alfred 6 workflow for the [Mole CLI](https://github.co
 
 **Light, Dark or Auto.** Use the appearance button in the dashboard to pick a theme or follow macOS. [See Light and Dark compared](docs/screenshots.md#light-and-dark).
 
-[Download Mole UI 1.0.0](https://github.com/sonct988/alfred-mole-ui/releases/tag/v1.0.0) · [Screenshot gallery](docs/screenshots.md) · [Workflow guide](source/README.md)
+[Download Mole UI 1.0.0](https://github.com/sonct988/alfred-mole-ui/releases/tag/1.0.0) · [Screenshot gallery](docs/screenshots.md) · [Workflow guide](source/README.md)
 
 ## Install
 
 1. Use Alfred 6 with Powerpack on macOS 12 or later. Make sure `python3` is available in Alfred’s environment.
 2. Install Mole separately with `brew install mole`, then check `mo --version` in Terminal. Mole UI 1.0.0 was verified with Mole CLI 1.77.0.
-3. Open `Mole UI.alfredworkflow` from the [GitHub release](https://github.com/sonct988/alfred-mole-ui/releases/tag/v1.0.0) and import it into Alfred. Type `mo` to open the menu. If Mole Console Visual is enabled, disable it or give it a different keyword.
+3. Open `Mole UI.alfredworkflow` from the [GitHub release](https://github.com/sonct988/alfred-mole-ui/releases/tag/1.0.0) and import it into Alfred. Type `mo` to open the menu. If Mole Console Visual is enabled, disable it or give it a different keyword.
 
 ## Shortcuts
 
