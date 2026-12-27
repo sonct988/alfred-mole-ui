@@ -1,0 +1,960 @@
+{
+  "type": "view",
+  "layout": "stack",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "label",
+          "id": "cleanInfo",
+          "text": "Scan to review caches, Aerial videos and project artifacts.",
+          "colour": "secondaryLabelColor",
+          "font": {
+            "size": 12
+          },
+          "linebreak": "truncatetail",
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 20
+            },
+            "position": "centre",
+            "stretch": "horizontal"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "textfield",
+                  "id": "cleanQuery",
+                  "placeholder": "Filter categories, names or paths",
+                  "events": [
+                    {
+                      "triggers": "changed",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/work.py",
+                        "args": [
+                          "clean",
+                          "filter",
+                          "{var:cleanSession}",
+                          "{value:cleanQuery.text}"
+                        ],
+                        "async": false
+                      }
+                    }
+                  ],
+                  "textinsets": {
+                    "horizontal": 12,
+                    "vertical": 10
+                  },
+                  "constraints": {
+                    "region": "centre"
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "components": [
+                    {
+                      "type": "button",
+                      "id": "rules",
+                      "text": "Protected paths",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/work.py",
+                            "args": [
+                              "clean",
+                              "rules",
+                              "{var:cleanSession}",
+                              ""
+                            ],
+                            "async": false
+                          }
+                        }
+                      ],
+                      "constraints": {
+                        "region": "right",
+                        "size": {
+                          "width": 148
+                        }
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "cleanScan",
+                      "text": "Scan for cleanup",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "json",
+                              "src": {
+                                "update": {
+                                  "ids": {
+                                    "cleanMain": {
+                                      "hidden": true
+                                    },
+                                    "cleanWait": {
+                                      "hidden": false
+                                    },
+                                    "navBar": {
+                                      "hidden": true
+                                    },
+                                    "cleanWaitTitle": {
+                                      "text": "Scanning…"
+                                    },
+                                    "cleanWaitDetail": {
+                                      "text": "Waiting for Mole…"
+                                    }
+                                  },
+                                  "relayout": true
+                                },
+                                "pulse": {
+                                  "interval": 1
+                                }
+                              }
+                            },
+                            {
+                              "type": "script",
+                              "src": "scripts/work.py",
+                              "args": [
+                                "clean",
+                                "scan",
+                                "{var:job}"
+                              ],
+                              "async": true
+                            }
+                          ]
+                        }
+                      ],
+                      "constraints": {
+                        "region": "left",
+                        "size": {
+                          "width": 170
+                        }
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 328
+                    }
+                  },
+                  "spacing": 10
+                }
+              ],
+              "spacing": 10,
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 40
+                }
+              }
+            },
+            {
+              "type": "dataview",
+              "id": "groups",
+              "behaviour": {
+                "selection": {
+                  "allowempty": true
+                }
+              },
+              "cell": {
+                "root": {
+                  "type": "view",
+                  "layout": "border",
+                  "components": [
+                    {
+                      "type": "view",
+                      "layout": "stack",
+                      "components": [
+                        {
+                          "type": "view",
+                          "id": "treeGuide1",
+                          "background": "separatorColor",
+                          "hidden": true,
+                          "constraints": {
+                            "position": "left",
+                            "stretch": "vertical",
+                            "size": {
+                              "width": 1
+                            },
+                            "insets": {
+                              "left": 13,
+                              "top": 2,
+                              "bottom": 2
+                            }
+                          }
+                        },
+                        {
+                          "type": "view",
+                          "id": "treeGuide2",
+                          "background": "separatorColor",
+                          "hidden": true,
+                          "constraints": {
+                            "position": "left",
+                            "stretch": "vertical",
+                            "size": {
+                              "width": 1
+                            },
+                            "insets": {
+                              "left": 31,
+                              "top": 2,
+                              "bottom": 2
+                            }
+                          }
+                        },
+                        {
+                          "type": "template",
+                          "id": "treeDepth0",
+                          "src": "components/clean-tree-row.json",
+                          "params": {
+                            "suffix": ""
+                          },
+                          "constraints": {
+                            "insets": {
+                              "left": 0
+                            }
+                          }
+                        },
+                        {
+                          "type": "template",
+                          "id": "treeDepth1",
+                          "src": "components/clean-tree-row.json",
+                          "params": {
+                            "suffix": "1"
+                          },
+                          "constraints": {
+                            "insets": {
+                              "left": 18
+                            }
+                          }
+                        },
+                        {
+                          "type": "template",
+                          "id": "treeDepth2",
+                          "src": "components/clean-tree-row.json",
+                          "params": {
+                            "suffix": "2"
+                          },
+                          "constraints": {
+                            "insets": {
+                              "left": 36
+                            }
+                          }
+                        }
+                      ],
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    },
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "components": [
+                        {
+                          "type": "label",
+                          "id": "groupSize",
+                          "text": "",
+                          "colour": "secondaryLabelColor",
+                          "font": {
+                            "size": 12
+                          },
+                          "linebreak": "truncatetail",
+                          "constraints": {
+                            "region": "centre",
+                            "size": {
+                              "width": 190,
+                              "height": 18
+                            },
+                            "position": "centre",
+                            "stretch": "horizontal"
+                          },
+                          "textalign": "right"
+                        },
+                        {
+                          "type": "button",
+                          "id": "disclose",
+                          "text": "",
+                          "events": [
+                            {
+                              "triggers": "actioned",
+                              "action": {
+                                "type": "script",
+                                "src": "scripts/work.py",
+                                "args": [
+                                  "clean",
+                                  "disclose",
+                                  "{var:cleanSession}",
+                                  "{data:key}",
+                                  "{value:cleanQuery.text}"
+                                ],
+                                "async": false
+                              }
+                            }
+                          ],
+                          "image": {
+                            "type": "symbol",
+                            "src": "folder",
+                            "size": {
+                              "width": 17,
+                              "height": 17
+                            }
+                          },
+                          "bordered": false,
+                          "constraints": {
+                            "region": "right",
+                            "size": {
+                              "width": 34,
+                              "height": 34
+                            },
+                            "position": "centre"
+                          },
+                          "accessibility": {
+                            "label": "Row details"
+                          },
+                          "hidden": true
+                        }
+                      ],
+                      "spacing": 6,
+                      "constraints": {
+                        "region": "right",
+                        "size": {
+                          "width": 230
+                        }
+                      }
+                    }
+                  ],
+                  "padding": 4,
+                  "spacing": 6,
+                  "id": "groupRow",
+                  "cornerradius": 6
+                },
+                "height": 56,
+                "init": {
+                  "groupRow.background": null
+                },
+                "selected": {
+                  "groupRow.background": "chosen"
+                }
+              },
+              "data": {
+                "type": "basic",
+                "src": []
+              },
+              "constraints": {
+                "region": "centre"
+              },
+              "placeholder": "No matching items. Clear the filter or scan for cleanup.",
+              "spacing": 0
+            }
+          ],
+          "spacing": 12,
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 264
+                }
+              },
+              "components": [
+                {
+                  "type": "button",
+                  "id": "cleanRecommended",
+                  "text": "Select recommended",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "json",
+                          "src": {
+                            "update": {
+                              "ids": {
+                                "cleanWait": {
+                                  "hidden": false
+                                },
+                                "navBar": {
+                                  "hidden": true
+                                },
+                                "cleanWaitTitle": {
+                                  "text": "Checking recommendations"
+                                },
+                                "cleanWaitDetail": {
+                                  "text": "Verifying app activity, protection rules and project files…"
+                                },
+                                "cleanMain": {
+                                  "hidden": true
+                                }
+                              },
+                              "relayout": true
+                            }
+                          }
+                        },
+                        {
+                          "type": "script",
+                          "src": "scripts/work.py",
+                          "args": [
+                            "clean",
+                            "recommended",
+                            "{var:cleanSession}",
+                            "",
+                            "{value:cleanQuery.text}"
+                          ],
+                          "async": true
+                        }
+                      ]
+                    }
+                  ],
+                  "constraints": {
+                    "region": "centre"
+                  },
+                  "enabled": false,
+                  "tooltip": "Replace all checks with eligible caches and logs from Mole Clean. Review the paths before moving."
+                },
+                {
+                  "type": "button",
+                  "id": "cleanClear",
+                  "text": "None",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/work.py",
+                        "args": [
+                          "clean",
+                          "clear",
+                          "{var:cleanSession}",
+                          "",
+                          "{value:cleanQuery.text}"
+                        ],
+                        "async": false
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 68
+                    }
+                  },
+                  "enabled": false
+                }
+              ],
+              "spacing": 8
+            },
+            {
+              "type": "label",
+              "id": "cleanCount",
+              "text": "Expand a group to inspect paths before selecting.",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "button",
+              "id": "cleanTrash",
+              "text": "Move to Trash…",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "json",
+                      "src": {
+                        "update": {
+                          "ids": {
+                            "cleanWait": {
+                              "hidden": false
+                            },
+                            "navBar": {
+                              "hidden": true
+                            },
+                            "cleanWaitTitle": {
+                              "text": "Checking selected paths"
+                            },
+                            "cleanWaitDetail": {
+                              "text": "Verifying app activity, protection rules and project files…"
+                            },
+                            "cleanMain": {
+                              "hidden": true
+                            }
+                          },
+                          "relayout": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/work.py",
+                      "args": [
+                        "clean",
+                        "review",
+                        "{var:cleanSession}",
+                        "{value:cleanQuery.text}"
+                      ],
+                      "async": true
+                    }
+                  ]
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 204
+                }
+              },
+              "enabled": false
+            }
+          ],
+          "spacing": 10,
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 40
+            }
+          }
+        }
+      ],
+      "spacing": 10,
+      "id": "cleanMain"
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "markdownarea",
+          "id": "rulesText",
+          "text": "",
+          "font": {
+            "size": 14
+          },
+          "linespacing": 3,
+          "paragraphspacing": 10,
+          "listspacing": 5,
+          "urischemes": [],
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "start"
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "button",
+          "id": "closeRules",
+          "text": "Back to Clean",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "json",
+                "src": {
+                  "update": {
+                    "ids": {
+                      "rulesPanel": {
+                        "hidden": true
+                      },
+                      "cleanMain": {
+                        "hidden": false
+                      }
+                    },
+                    "relayout": true
+                  }
+                }
+              }
+            }
+          ],
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 38
+            }
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "id": "trashOptions",
+          "hidden": true,
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 40
+            }
+          },
+          "components": [
+            {
+              "type": "button",
+              "id": "showTrash",
+              "text": "Open Trash in Finder",
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 220
+                }
+              },
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/work.py",
+                    "async": true,
+                    "args": [
+                      "clean",
+                      "finder",
+                      ""
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "id": "emptyAll",
+              "text": "Empty All Trash…",
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 220
+                }
+              },
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/work.py",
+                    "async": true,
+                    "args": [
+                      "clean",
+                      "empty",
+                      "{var:emptyTicket}"
+                    ]
+                  },
+                  "confirm": {
+                    "message": "Permanently empty all Trash?",
+                    "informativetext": "Finder will delete every trashed item on this Mac and connected volumes. This cannot be undone. Clean checkboxes do not apply.",
+                    "confirmbuttontext": "Empty All Trash"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hidden": true,
+      "id": "rulesPanel"
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "markdownarea",
+          "id": "cleanReport",
+          "text": "",
+          "font": {
+            "size": 14
+          },
+          "linespacing": 3,
+          "paragraphspacing": 10,
+          "listspacing": 5,
+          "urischemes": [],
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "start"
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "button",
+              "id": "cleanCancel",
+              "text": "Back",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "json",
+                    "src": {
+                      "update": {
+                        "ids": {
+                          "cleanMain": {
+                            "hidden": false
+                          },
+                          "cleanPlan": {
+                            "hidden": true
+                          }
+                        },
+                        "relayout": true
+                      }
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 108
+                }
+              }
+            },
+            {
+              "type": "view",
+              "layout": "stack",
+              "components": [
+                {
+                  "type": "button",
+                  "id": "cleanGo",
+                  "text": "Move to Trash",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "json",
+                          "src": {
+                            "update": {
+                              "ids": {
+                                "cleanPlan": {
+                                  "hidden": true
+                                },
+                                "cleanWait": {
+                                  "hidden": false
+                                },
+                                "navBar": {
+                                  "hidden": true
+                                },
+                                "cleanWaitTitle": {
+                                  "text": "Rechecking and moving selected items…"
+                                },
+                                "cleanWaitDetail": {
+                                  "text": "Keep this window open"
+                                }
+                              },
+                              "relayout": true
+                            }
+                          }
+                        },
+                        {
+                          "type": "script",
+                          "src": "scripts/work.py",
+                          "args": [
+                            "clean",
+                            "commit",
+                            "{var:cleanReview}"
+                          ],
+                          "async": true
+                        }
+                      ],
+                      "confirm": {
+                        "message": "Move these items to the Trash?",
+                        "informativetext": "Only checked items from this preview will move. The Trash is not emptied.",
+                        "confirmbuttontext": "Move to Trash"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "cleanGoOffline",
+                  "text": "Move to Trash",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": [
+                        {
+                          "type": "json",
+                          "src": {
+                            "update": {
+                              "ids": {
+                                "cleanPlan": {
+                                  "hidden": true
+                                },
+                                "cleanWait": {
+                                  "hidden": false
+                                },
+                                "navBar": {
+                                  "hidden": true
+                                },
+                                "cleanWaitTitle": {
+                                  "text": "Rechecking and moving selected items…"
+                                },
+                                "cleanWaitDetail": {
+                                  "text": "Keep this window open"
+                                }
+                              },
+                              "relayout": true
+                            }
+                          }
+                        },
+                        {
+                          "type": "script",
+                          "src": "scripts/work.py",
+                          "args": [
+                            "clean",
+                            "commit",
+                            "{var:cleanReview}",
+                            "offline"
+                          ],
+                          "async": true
+                        }
+                      ],
+                      "confirm": {
+                        "message": "Move items including offline website data to the Trash?",
+                        "informativetext": "The selected CacheStorage folders may contain offline content. Sites may need to download that content again.",
+                        "confirmbuttontext": "Move including offline data"
+                      }
+                    }
+                  ],
+                  "hidden": true
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 180
+                }
+              }
+            }
+          ],
+          "spacing": 10,
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 40
+            }
+          }
+        }
+      ],
+      "id": "cleanPlan",
+      "hidden": true,
+      "spacing": 12
+    },
+    {
+      "type": "view",
+      "layout": "stack",
+      "components": [
+        {
+          "type": "view",
+          "layout": "inline",
+          "components": [
+            {
+              "type": "imageview",
+              "image": {
+                "type": "symbol",
+                "src": "globe.asia.australia.fill",
+                "size": {
+                  "width": 90,
+                  "height": 90
+                }
+              },
+              "resize": "fit",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "width": 100,
+                  "height": 104
+                },
+                "position": "centre"
+              }
+            },
+            {
+              "type": "label",
+              "id": "cleanWaitTitle",
+              "text": "Scanning",
+              "colour": "labelColor",
+              "font": {
+                "size": 21,
+                "weight": "semibold"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 32
+                }
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "label",
+              "id": "cleanWaitDetail",
+              "text": "Waiting for Mole…",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "bottom",
+                "size": {
+                  "height": 28
+                }
+              },
+              "textalign": "centre"
+            }
+          ],
+          "direction": "vertical",
+          "spacing": 14,
+          "constraints": {
+            "position": "centre",
+            "stretch": "horizontal",
+            "size": {
+              "height": 210
+            }
+          }
+        }
+      ],
+      "id": "cleanWait",
+      "hidden": true
+    }
+  ],
+  "id": "cleanPage",
+  "hidden": true
+}

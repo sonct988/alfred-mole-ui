@@ -1,0 +1,238 @@
+{
+  "type": "view",
+  "layout": "border",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "imageview",
+          "id": "appIcon",
+          "resize": "fit",
+          "constraints": {
+            "region": "left",
+            "size": {
+              "width": 32,
+              "height": 32
+            },
+            "position": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "label",
+              "id": "appName",
+              "text": "",
+              "font": {
+                "size": 13,
+                "weight": "medium"
+              },
+              "colour": "labelColor",
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            },
+            {
+              "type": "label",
+              "id": "bundle",
+              "text": "",
+              "font": {
+                "size": 12,
+                "weight": "regular"
+              },
+              "colour": "secondaryLabelColor",
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "bottom",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              }
+            }
+          ],
+          "constraints": {
+            "region": "centre",
+            "size": {
+              "height": 38
+            },
+            "position": "centre",
+            "stretch": "horizontal"
+          }
+        }
+      ],
+      "constraints": {
+        "region": "centre"
+      },
+      "spacing": 10
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "button",
+          "id": "tick",
+          "text": "",
+          "bordered": false,
+          "accessibility": {
+            "label": "Toggle selection"
+          },
+          "image": {
+            "type": "symbol",
+            "src": "square",
+            "size": {
+              "width": 18,
+              "height": 18
+            }
+          },
+          "constraints": {
+            "region": "right",
+            "size": {
+              "width": 32,
+              "height": 32
+            },
+            "position": "centre"
+          },
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/uninstall.py",
+                "args": [
+                  "uninstall",
+                  "toggle",
+                  "{var:appSession}",
+                  "{data:appIndex}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "view",
+          "layout": "grid",
+          "components": [
+            {
+              "type": "label",
+              "id": "source",
+              "text": "",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "right"
+            },
+            {
+              "type": "label",
+              "id": "size",
+              "text": "",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "right"
+            },
+            {
+              "type": "label",
+              "id": "lastUsed",
+              "text": "",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "right"
+            },
+            {
+              "type": "label",
+              "id": "date",
+              "text": "",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "right"
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          },
+          "spacing": 4,
+          "rows": 1,
+          "cols": 4
+        }
+      ],
+      "spacing": 8,
+      "constraints": {
+        "region": "right",
+        "size": {
+          "width": 451
+        }
+      }
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [],
+      "background": "separatorColor",
+      "constraints": {
+        "region": "bottom",
+        "size": {
+          "height": 1
+        }
+      }
+    }
+  ],
+  "spacing": 6,
+  "padding": 4,
+  "id": "appCell",
+  "cornerradius": 6
+}

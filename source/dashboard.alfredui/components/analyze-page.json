@@ -1,0 +1,889 @@
+{
+  "type": "view",
+  "layout": "stack",
+  "components": [
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "label",
+          "id": "mapInfo",
+          "text": "Reading disk usage…",
+          "colour": "secondaryLabelColor",
+          "font": {
+            "size": 12
+          },
+          "linebreak": "truncatetail",
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 20
+            },
+            "position": "centre",
+            "stretch": "horizontal"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "components": [
+                    {
+                      "type": "textfield",
+                      "id": "mapQuery",
+                      "placeholder": "Filter this folder",
+                      "events": [
+                        {
+                          "triggers": "changed",
+                          "action": {
+                            "type": "function",
+                            "src": "entries",
+                            "args": "filterdata"
+                          }
+                        }
+                      ],
+                      "textinsets": {
+                        "horizontal": 12,
+                        "vertical": 10
+                      },
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    }
+                  ],
+                  "spacing": 10,
+                  "constraints": {
+                    "region": "top",
+                    "size": {
+                      "height": 40
+                    }
+                  }
+                },
+                {
+                  "type": "dataview",
+                  "id": "entries",
+                  "cell": {
+                    "root": {
+                      "type": "view",
+                      "layout": "border",
+                      "components": [
+                        {
+                          "type": "view",
+                          "layout": "stack",
+                          "components": [
+                            {
+                              "type": "view",
+                              "layout": "border",
+                              "components": [
+                                {
+                                  "type": "imageview",
+                                  "id": "badge",
+                                  "resize": "fit",
+                                  "constraints": {
+                                    "region": "left",
+                                    "size": {
+                                      "width": 28,
+                                      "height": 28
+                                    },
+                                    "position": "centre"
+                                  }
+                                },
+                                {
+                                  "type": "view",
+                                  "layout": "border",
+                                  "components": [
+                                    {
+                                      "type": "label",
+                                      "id": "name",
+                                      "text": "",
+                                      "colour": "labelColor",
+                                      "font": {
+                                        "size": 13,
+                                        "weight": "semibold"
+                                      },
+                                      "linebreak": "truncatetail",
+                                      "constraints": {
+                                        "region": "top",
+                                        "size": {
+                                          "height": 18
+                                        },
+                                        "position": "centre",
+                                        "stretch": "horizontal"
+                                      }
+                                    },
+                                    {
+                                      "type": "label",
+                                      "id": "detail",
+                                      "text": "",
+                                      "colour": "secondaryLabelColor",
+                                      "font": {
+                                        "size": 12
+                                      },
+                                      "linebreak": "truncatetail",
+                                      "constraints": {
+                                        "region": "bottom",
+                                        "size": {
+                                          "height": 18
+                                        },
+                                        "position": "centre",
+                                        "stretch": "horizontal"
+                                      }
+                                    }
+                                  ],
+                                  "constraints": {
+                                    "region": "centre",
+                                    "size": {
+                                      "height": 39
+                                    },
+                                    "position": "centre",
+                                    "stretch": "horizontal"
+                                  }
+                                }
+                              ],
+                              "spacing": 8
+                            },
+                            {
+                              "type": "button",
+                              "id": "drill",
+                              "text": "",
+                              "events": [
+                                {
+                                  "triggers": "actioned",
+                                  "action": [
+                                    {
+                                      "type": "json",
+                                      "src": {
+                                        "update": {
+                                          "ids": {
+                                            "mapMain": {
+                                              "hidden": true
+                                            },
+                                            "mapWait": {
+                                              "hidden": false
+                                            },
+                                            "navBar": {
+                                              "hidden": true
+                                            },
+                                            "mapWaitTitle": {
+                                              "text": "Mapping your folders"
+                                            },
+                                            "mapWaitDetail": {
+                                              "text": "Reading disk usage…"
+                                            }
+                                          },
+                                          "relayout": true
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "script",
+                                      "src": "scripts/work.py",
+                                      "args": [
+                                        "map",
+                                        "visit",
+                                        "{var:mapSession}",
+                                        "{data:key}"
+                                      ],
+                                      "async": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "menu": [
+                                {
+                                  "text": "Copy Path",
+                                  "action": {
+                                    "type": "script",
+                                    "src": "scripts/work.py",
+                                    "args": [
+                                      "map",
+                                      "copy",
+                                      "{var:mapSession}",
+                                      "{data:key}"
+                                    ],
+                                    "async": false
+                                  }
+                                },
+                                {
+                                  "text": "Open in Finder",
+                                  "action": {
+                                    "type": "script",
+                                    "src": "scripts/work.py",
+                                    "args": [
+                                      "map",
+                                      "finder",
+                                      "{var:mapSession}",
+                                      "{data:key}"
+                                    ],
+                                    "async": false
+                                  }
+                                },
+                                {
+                                  "text": "Move to Trash…",
+                                  "action": {
+                                    "type": "script",
+                                    "src": "scripts/work.py",
+                                    "args": [
+                                      "map",
+                                      "reviewItem",
+                                      "{var:mapSession}",
+                                      "{data:key}"
+                                    ],
+                                    "async": false
+                                  }
+                                }
+                              ],
+                              "bordered": false
+                            }
+                          ],
+                          "constraints": {
+                            "region": "centre"
+                          }
+                        },
+                        {
+                          "type": "button",
+                          "id": "choose",
+                          "text": "",
+                          "events": [
+                            {
+                              "triggers": "actioned",
+                              "action": {
+                                "type": "script",
+                                "src": "scripts/work.py",
+                                "args": [
+                                  "map",
+                                  "toggle",
+                                  "{var:mapSession}",
+                                  "{data:key}"
+                                ],
+                                "async": false
+                              }
+                            }
+                          ],
+                          "image": {
+                            "type": "symbol",
+                            "src": "square",
+                            "size": {
+                              "width": 17,
+                              "height": 17
+                            }
+                          },
+                          "bordered": false,
+                          "constraints": {
+                            "region": "right",
+                            "size": {
+                              "width": 34,
+                              "height": 34
+                            },
+                            "position": "centre"
+                          }
+                        }
+                      ],
+                      "padding": 5,
+                      "id": "mapRow",
+                      "cornerradius": 6,
+                      "menu": [
+                        {
+                          "text": "Copy Path",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/work.py",
+                            "args": [
+                              "map",
+                              "copy",
+                              "{var:mapSession}",
+                              "{data:key}"
+                            ],
+                            "async": false
+                          }
+                        },
+                        {
+                          "text": "Open in Finder",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/work.py",
+                            "args": [
+                              "map",
+                              "finder",
+                              "{var:mapSession}",
+                              "{data:key}"
+                            ],
+                            "async": false
+                          }
+                        },
+                        {
+                          "text": "Move to Trash…",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/work.py",
+                            "args": [
+                              "map",
+                              "reviewItem",
+                              "{var:mapSession}",
+                              "{data:key}"
+                            ],
+                            "async": false
+                          }
+                        }
+                      ]
+                    },
+                    "height": 54,
+                    "init": {
+                      "mapRow.background": null
+                    },
+                    "selected": {
+                      "mapRow.background": "chosen"
+                    }
+                  },
+                  "data": {
+                    "type": "basic",
+                    "src": [],
+                    "filter": {
+                      "type": "basic",
+                      "args": [
+                        "name.text"
+                      ],
+                      "match": "{value:mapQuery.text}",
+                      "matchmode": "wordmatchanyorder",
+                      "matchempty": true
+                    }
+                  },
+                  "constraints": {
+                    "region": "centre"
+                  },
+                  "placeholder": "No matching files or folders"
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 316
+                }
+              },
+              "spacing": 10
+            },
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "components": [
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "components": [],
+                      "id": "crumbs",
+                      "constraints": {
+                        "region": "centre"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "rescan",
+                      "text": "",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": [
+                            {
+                              "type": "json",
+                              "src": {
+                                "update": {
+                                  "ids": {
+                                    "mapMain": {
+                                      "hidden": true
+                                    },
+                                    "mapWait": {
+                                      "hidden": false
+                                    },
+                                    "navBar": {
+                                      "hidden": true
+                                    },
+                                    "mapWaitTitle": {
+                                      "text": "Refreshing disk usage"
+                                    },
+                                    "mapWaitDetail": {
+                                      "text": "Checking the current location without cached sizes…"
+                                    }
+                                  },
+                                  "relayout": true
+                                }
+                              }
+                            },
+                            {
+                              "type": "script",
+                              "src": "scripts/work.py",
+                              "args": [
+                                "map",
+                                "refresh",
+                                "{var:mapSession}",
+                                ""
+                              ],
+                              "async": true
+                            }
+                          ]
+                        }
+                      ],
+                      "image": {
+                        "type": "symbol",
+                        "src": "arrow.clockwise",
+                        "size": {
+                          "width": 17,
+                          "height": 17
+                        }
+                      },
+                      "bordered": false,
+                      "constraints": {
+                        "region": "right",
+                        "size": {
+                          "width": 34,
+                          "height": 34
+                        },
+                        "position": "centre"
+                      },
+                      "shortcut": "⌘R",
+                      "tooltip": "Rescan this location without cached sizes (⌘R)",
+                      "accessibility": {
+                        "label": "Rescan this location (⌘R)"
+                      }
+                    }
+                  ],
+                  "spacing": 10,
+                  "constraints": {
+                    "region": "top",
+                    "size": {
+                      "height": 40
+                    }
+                  }
+                },
+                {
+                  "type": "view",
+                  "layout": "border",
+                  "components": [],
+                  "id": "diskMap",
+                  "constraints": {
+                    "region": "centre"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "centre"
+              },
+              "spacing": 10
+            }
+          ],
+          "constraints": {
+            "region": "centre"
+          },
+          "spacing": 16
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "components": [
+                {
+                  "type": "button",
+                  "id": "mapCopy",
+                  "text": "Copy Path",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/work.py",
+                        "args": [
+                          "map",
+                          "copy",
+                          "{var:mapSession}",
+                          "{value:entries.selected.key}"
+                        ],
+                        "async": false
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "left",
+                    "size": {
+                      "width": 118
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "mapFinder",
+                  "text": "Open in Finder",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/work.py",
+                        "args": [
+                          "map",
+                          "finder",
+                          "{var:mapSession}",
+                          "{value:entries.selected.key}"
+                        ],
+                        "async": false
+                      }
+                    }
+                  ],
+                  "constraints": {
+                    "region": "right",
+                    "size": {
+                      "width": 142
+                    }
+                  }
+                }
+              ],
+              "spacing": 10,
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 272
+                }
+              }
+            },
+            {
+              "type": "label",
+              "id": "mapCount",
+              "text": "Select files or folders to move",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "centre",
+                "size": {
+                  "height": 18
+                },
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "button",
+              "id": "mapTrash",
+              "text": "Move to Trash…",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/work.py",
+                    "args": [
+                      "map",
+                      "review",
+                      "{var:mapSession}"
+                    ],
+                    "async": false
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 204
+                }
+              },
+              "enabled": false
+            }
+          ],
+          "spacing": 10,
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 40
+            }
+          }
+        }
+      ],
+      "id": "mapMain",
+      "spacing": 10,
+      "shortcuts": [
+        {
+          "shortcut": "↩",
+          "action": [
+            {
+              "type": "json",
+              "src": {
+                "update": {
+                  "ids": {
+                    "mapMain": {
+                      "hidden": true
+                    },
+                    "mapWait": {
+                      "hidden": false
+                    },
+                    "navBar": {
+                      "hidden": true
+                    },
+                    "mapWaitTitle": {
+                      "text": "Mapping your folders"
+                    },
+                    "mapWaitDetail": {
+                      "text": "Reading disk usage…"
+                    }
+                  },
+                  "relayout": true
+                }
+              }
+            },
+            {
+              "type": "script",
+              "src": "scripts/work.py",
+              "args": [
+                "map",
+                "visit",
+                "{var:mapSession}",
+                "{value:entries.selected.key}"
+              ],
+              "async": true
+            }
+          ]
+        },
+        {
+          "shortcut": "⌘C",
+          "action": {
+            "type": "script",
+            "src": "scripts/work.py",
+            "args": [
+              "map",
+              "copy",
+              "{var:mapSession}",
+              "{value:entries.selected.key}"
+            ],
+            "async": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "view",
+      "layout": "border",
+      "components": [
+        {
+          "type": "markdownarea",
+          "id": "mapReport",
+          "text": "",
+          "font": {
+            "size": 14
+          },
+          "linespacing": 3,
+          "paragraphspacing": 10,
+          "listspacing": 5,
+          "urischemes": [],
+          "behaviour": {
+            "mode": "replace",
+            "scroll": "start"
+          },
+          "constraints": {
+            "region": "centre"
+          }
+        },
+        {
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "type": "button",
+              "id": "mapCancel",
+              "text": "Back",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": {
+                    "type": "json",
+                    "src": {
+                      "update": {
+                        "ids": {
+                          "mapMain": {
+                            "hidden": false
+                          },
+                          "mapPlan": {
+                            "hidden": true
+                          }
+                        },
+                        "relayout": true
+                      }
+                    }
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 108
+                }
+              }
+            },
+            {
+              "type": "button",
+              "id": "mapGo",
+              "text": "Move to Trash",
+              "events": [
+                {
+                  "triggers": "actioned",
+                  "action": [
+                    {
+                      "type": "json",
+                      "src": {
+                        "update": {
+                          "ids": {
+                            "mapPlan": {
+                              "hidden": true
+                            },
+                            "mapWait": {
+                              "hidden": false
+                            },
+                            "navBar": {
+                              "hidden": true
+                            },
+                            "mapWaitTitle": {
+                              "text": "Moving selected items to Trash…"
+                            },
+                            "mapWaitDetail": {
+                              "text": "Keep this window open"
+                            }
+                          },
+                          "relayout": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "script",
+                      "src": "scripts/work.py",
+                      "args": [
+                        "map",
+                        "commit",
+                        "{var:mapReview}"
+                      ],
+                      "async": true
+                    }
+                  ],
+                  "confirm": {
+                    "message": "Move these items to the Trash?",
+                    "informativetext": "Only checked files and folders will move. The Trash is not emptied.",
+                    "confirmbuttontext": "Move to Trash"
+                  }
+                }
+              ],
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 180
+                }
+              }
+            }
+          ],
+          "spacing": 10,
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 40
+            }
+          }
+        }
+      ],
+      "id": "mapPlan",
+      "hidden": true,
+      "spacing": 12
+    },
+    {
+      "type": "view",
+      "layout": "stack",
+      "components": [
+        {
+          "type": "view",
+          "layout": "inline",
+          "components": [
+            {
+              "type": "imageview",
+              "image": {
+                "type": "symbol",
+                "src": "globe.americas.fill",
+                "size": {
+                  "width": 90,
+                  "height": 90
+                }
+              },
+              "resize": "fit",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "width": 100,
+                  "height": 104
+                },
+                "position": "centre"
+              }
+            },
+            {
+              "type": "label",
+              "id": "mapWaitTitle",
+              "text": "Mapping your folders",
+              "colour": "labelColor",
+              "font": {
+                "size": 21,
+                "weight": "semibold"
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 32
+                }
+              },
+              "textalign": "centre"
+            },
+            {
+              "type": "label",
+              "id": "mapWaitDetail",
+              "text": "Reading the startup disk…",
+              "colour": "secondaryLabelColor",
+              "font": {
+                "size": 12
+              },
+              "linebreak": "truncatetail",
+              "constraints": {
+                "region": "bottom",
+                "size": {
+                  "height": 28
+                }
+              },
+              "textalign": "centre"
+            }
+          ],
+          "direction": "vertical",
+          "spacing": 14,
+          "constraints": {
+            "position": "centre",
+            "stretch": "horizontal",
+            "size": {
+              "height": 210
+            }
+          }
+        }
+      ],
+      "id": "mapWait",
+      "hidden": true
+    }
+  ],
+  "id": "analyzePage",
+  "hidden": true
+}
